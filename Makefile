@@ -4,7 +4,6 @@ else
 TARGET = iphone:clang:14.5:11.0
 export PREFIX = $(THEOS)/toolchain/Xcode11.xctoolchain/usr/bin/
 endif
-PACKAGE_VERSION = 1.2.2
 
 include $(THEOS)/makefiles/common.mk
 

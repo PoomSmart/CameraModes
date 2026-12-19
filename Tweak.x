@@ -1,4 +1,5 @@
 #import "Common.h"
+#import <version.h>
 
 NSMutableArray *enabledModes;
 
@@ -38,7 +39,10 @@ static NSMutableArray *modesHook(NSArray *modes) {
 }
 
 static NSInteger effectiveCameraMode(CAMViewfinderViewController *controller, NSInteger origMode) {
-    NSMutableArray *modes = [controller modesForModeDial:nil];
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wunguarded-availability-new"
+    NSArray *modes = IS_IOS_OR_NEWER(iOS_27_0) ? [controller currentCaptureModes] : [controller modesForModeDial:nil];
+#pragma clang diagnostic pop
     if (modes.count == 0)
         return origMode;
     if ([modes containsObject:@(origMode)])
@@ -47,11 +51,31 @@ static NSInteger effectiveCameraMode(CAMViewfinderViewController *controller, NS
     return ((NSNumber *)modes[0]).intValue;
 }
 
+%group iOS27
+
+%hook CAMViewfinderViewController
+
+- (NSArray <NSNumber *> *)currentCaptureModes {
+    return modesHook(%orig);
+}
+
+%end
+
+%end
+
+%group PreiOS27
+
 %hook CAMViewfinderViewController
 
 - (NSMutableArray *)modesForModeDial:(id)arg1 {
     return modesHook(%orig);
 }
+
+%end
+
+%end
+
+%hook CAMViewfinderViewController
 
 - (void)changeToMode:(NSInteger)mode device:(NSInteger)device animated:(BOOL)animated {
     %orig(effectiveCameraMode(self, mode), device, animated);
@@ -64,5 +88,10 @@ static NSInteger effectiveCameraMode(CAMViewfinderViewController *controller, NS
     id val = prefs[@"tweakEnabled"];
     BOOL tweakEnabled = val ? [val boolValue] : YES;
     if (!tweakEnabled) return;
+    if (IS_IOS_OR_NEWER(iOS_27_0)) {
+        %init(iOS27);
+    } else {
+        %init(PreiOS27);
+    }
     %init;
 }

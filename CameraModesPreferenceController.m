@@ -76,7 +76,7 @@ static BOOL boolValueForKey(NSString *key, BOOL defaultValue) {
         lbl2.backgroundColor = [UIColor clearColor];
         lbl2.font = [UIFont systemFontOfSize:14.0f];
         lbl2.textColor = [UIColor grayColor];
-        lbl2.text = @"© 2013 - 2024 PoomSmart";
+        lbl2.text = @"© 2013 - 2026 PoomSmart";
         lbl2.textAlignment = NSTextAlignmentCenter;
         lbl2.lineBreakMode = NSLineBreakByWordWrapping;
         lbl2.numberOfLines = 2;

@@ -4,9 +4,11 @@ Conflicts: org.thebigboss.cameramodes
 Replaces: org.thebigboss.cameramodes
 Provides: org.thebigboss.cameramodes
 Depends: mobilesubstrate, preferenceloader, firmware (>= 11.0)
-Version: 1.0
+Version: 1.2.3
 Architecture: iphoneos-arm
-Description: Specify available camera modes.
+Description: Specifies available camera modes.
 Author: PoomSmart
 Maintainer: PoomSmart
 Section: Tweaks
+Depiction: https://poomsmart.github.io/repo/depictions/cameramodes.html
+SileoDepiction: https://poomsmart.github.io/repo/sileodepictions/cameramodes.json
